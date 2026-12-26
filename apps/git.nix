@@ -5,7 +5,7 @@
     settings = {
       user = {
         name = "Sam Peel";
-        email = "samuelpeel541@gmail.com";
+        email = "61523362+rocket186@users.noreply.github.com";
       };
 
       init.defaultBranch = "main";
