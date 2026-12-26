@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, lib, ... }:
 
 {
   home.username = "rocket";
@@ -16,17 +16,20 @@
     ./apps/vim.nix
   ];
 
+  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
+    "sublimetext4"
+  ];
+
   home.packages = with pkgs; [
     gcc
     gdb
     htop
     libreoffice
     nasm
-    # sublime4
-    wget
+    sublime4
   ];
 
-  programs.git.enable = true;
+  # programs.git.enable = true;
   programs.bash.enable = true;
 
   programs.home-manager.enable = true;

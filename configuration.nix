@@ -9,9 +9,11 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       <home-manager/nixos>
+
     ];
 
   home-manager.users.rocket = import ./home.nix;
+  home-manager.useGlobalPkgs = false;
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
@@ -82,10 +84,10 @@
     description = "rocket";
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [
-    firefox
-    gnomeExtensions.hide-activities-button
-    gnome-terminal
-    gnome-tweaks
+      firefox
+      gnomeExtensions.hide-activities-button
+      gnome-terminal
+      gnome-tweaks
     ];
   };
 
@@ -95,14 +97,15 @@
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
-  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
-      "sublimetext4"
-    ];
+  # nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
+   #    "sublimetext4"
+    # ];
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
     # vim
+    gnugrep
     wget
   ];
 
@@ -152,11 +155,11 @@
   # AMMENDMENTS
 
   # Enable Hyprland
-  programs.hyprland = {
-    enable = true;
-    withUWSM = true;
-    xwayland.enable = true;
-  };
+  # programs.hyprland = {
+    # enable = true;
+    # withUWSM = true;
+    # xwayland.enable = true;
+  # };
 
   # END OF AMMENDMENTS
 }
