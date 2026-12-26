@@ -8,6 +8,7 @@
 
   imports = [
     ./apps/bash.nix
+    ./apps/gcc.nix
     ./apps/git.nix
     ./apps/gtk.nix
     # ./apps/hyprland.nix
@@ -21,11 +22,8 @@
   ];
 
   home.packages = with pkgs; [
-    gcc
-    gdb
     htop
     libreoffice
-    nasm
     sublime4
   ];
 

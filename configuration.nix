@@ -5,12 +5,10 @@
 { config, pkgs, lib,  ... }:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-      <home-manager/nixos>
-
-    ];
+  imports = [ # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+    <home-manager/nixos>
+  ];
 
   home-manager.users.rocket = import ./home.nix;
   home-manager.useGlobalPkgs = false;
@@ -48,7 +46,7 @@
   };
 
   # Enable the GNOME Desktop Environment.
-  services.displayManager.gdm.enable = true; # Disabled cos hyprland uses sddm (see ammendments)
+  services.displayManager.gdm.enable = true; 
   services.desktopManager.gnome.enable = true;
 
   # Configure keymap in X11
@@ -93,13 +91,6 @@
 
   # Install firefox.
   programs.firefox.enable = true;
-
-  # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
-
-  # nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
-   #    "sublimetext4"
-    # ];
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
