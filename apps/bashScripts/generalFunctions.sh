@@ -12,7 +12,9 @@ gitpush() {
 }
 
 cleangens() {
-  sudo nix-collect-garbage --delete-old;
-  sudo /run/current-system/bin/switch-to-configuration boot;
+  sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations +3
+  sudo nix-collect-garbage -d
+  sudo /run/current-system/bin/switch-to-configuration boot
+  sudo nix-env --profile /nix/var/nix/profiles/system --list-generations
 }
 
